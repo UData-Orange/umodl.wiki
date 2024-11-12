@@ -19,7 +19,12 @@ exemple de sortie sur data2.txt
 
 étapes : 
 * faire un programme "bouchon" qui prend en argument 2 fichier_entrée et un fichier sortie 
-* lire le fichier entrée et le mettre chacune des 3 variables dans une structured de type KWFrequencyTable
+* lire le fichier entrée et le mettre chacune des 3 variables dans une structure de type KWFrequencyTable
+* * mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWDiscretizerMODL::Discretize
+**  mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWGrouperMODL::Group
+* MODIFIER KWFrequencyTable  pour prendre en compte la varible TRaitement
+* MODIFIER KWDiscretizerMODL et 
+
 
 
  
