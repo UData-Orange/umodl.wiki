@@ -3,23 +3,44 @@ L'objectif est de faire un programme qui fait une discrétisation pour les varia
 un squelette de programme à été fait umodl c'est uen copie de khisto
 
 
-Le programme prendra en entrée un fichier de donnée avec 3 colonnes : VARIABLE,traitement et cible
-et en sortie le donnera un fichier json avec la distribution des valeurs et le résultats de discrétisation
+Le programme prendra en entrée : 
+*  un fichier kdic de description des données avec au moins K variables, K>=3 (colonnes) : (K-2) VARIABLES, une variable traitement et une variable cible
+*  un fichier CSV des données correspondant aux KDIC
+* la variable de traitement de type categoriel qui devra avoir au moins 2 valeur distinctes
+* la variable CIBLE de type catégoriel qui devra avoir 2 valeur distinctes, on prendra comme référente la valeur la moins fréquentes
+* une liste d'option : 
+** prefix : le prefix des fichier de sortie par default ""
+** method : nom de la methode utiliser par defaut UMODL
+Le programme  en sortie donnera  :
+* un fichier json avec la distribution des valeurs
+* un fichier kdir du resultat de la discrétisation et groupement de valeur
 
-exemple de sortie sur data2.txt
+exemple de sortie sur data2.txt "A cOMPLETER"
 
 			{
+				"Target": ["0","1"],
+				"Traitement": ["T1","T2"],				
 				"lowerBounds": [0.5,1.5,2.5,3.5],
 				"upperBounds": [1.5,2.5,3.5,4.5],
 				"lengths": [1,1,1,1],
 				"frequencies": [50,50,50,50],
-				"probabilities_0": [0.0,1.0,0.0,1.0],
-				"probabilities_1": [1.0,0.0,1.0,0.0],
+				"frequencies_T1": [25,0,25,0,0,25,0,25],
+				"frequencies_T2": [0,25,0,25,0,25,0,25],
 			}
 
 étapes : 
-* faire un programme "bouchon" qui prend en argument 2 fichier_entrée et un fichier sortie 
-* lire le fichier entrée et le mettre chacune des 3 variables dans une structure de type KWFrequencyTable
+* faire un programme "bouchon" qui prend en argument les 2 fichier_entrée et les 2 fichiers de sortie
+*lire le kdic et verifier si il correspond au spec : 
+** Avoir une variable categoriel pour la cible,  
+** Avoir une variable categoriel pour le traitement,  
+** Avoir au moins une variable categoriel ou Numerical pour l'analyse,  
+* lire le fichier entrée et des statiques non supervisé pour chaque variables
+* A partir de ces stat valider si on peut faire l'analyse : 
+** Avoir une variable categoriel pour la cible avec 2 valeurs  
+** Avoir une variable categoriel pour le traitement avec au moins 2 valeurs   
+** Avoir au moins une variable categoriel ou Numerical pour l'analyse, avec au moins 2 valeurs  
+* construire une fonction qui à partir de 3 variables (VAR,cible et traiment construis) le KWTupleTable et les KWFrequencyTable pour chaque table
+*construire les objets de discretisation KWDiscretizerUMODL et KWGrouperUMODL en prenant en compte les KWFrequencyTable d'une variables. pour commencer on fera juste une simple discretisation 
 * * mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWDiscretizerMODL::Discretize
 **  mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWGrouperMODL::Group
 * MODIFIER KWFrequencyTable  pour prendre en compte la varible TRaitement
