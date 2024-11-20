@@ -7,13 +7,13 @@ Le programme prendra en entrée :
 *  un fichier kdic de description des données avec au moins K variables, K>=3 (colonnes) : (K-2) VARIABLES, une variable traitement et une variable cible
 *  un fichier CSV des données correspondant aux KDIC
 * la variable de traitement de type categoriel qui devra avoir au moins 2 valeur distinctes
-* la variable CIBLE de type catégoriel qui devra avoir 2 valeur distinctes, on prendra comme référente la valeur la moins fréquentes
+* la variable CIBLE de type catégoriel qui devra avoir 2 valeur distinctes, on prendra comme référence la valeur la moins fréquentes
 * une liste d'option : 
-** prefix : le prefix des fichier de sortie par default ""
-** method : nom de la methode utiliser par defaut UMODL
+** prefix : le préfixe des fichier de sortie par default ""
+** method : nom de la méthode utiliser par defaut UMODL
 Le programme  en sortie donnera  :
 * un fichier json avec la distribution des valeurs
-* un fichier kdir du resultat de la discrétisation et groupement de valeur
+* un fichier kdic du résultat de la discrétisation et groupement de valeur
 
 exemple de sortie sur data2.txt "A cOMPLETER"
 
@@ -36,13 +36,13 @@ exemple de sortie sur data2.txt "A cOMPLETER"
 ** Avoir au moins une variable categoriel ou Numerical pour l'analyse,  
 * lire le fichier entrée et des statiques non supervisé pour chaque variables
 * A partir de ces stat valider si on peut faire l'analyse : 
-** Avoir une variable categoriel pour la cible avec 2 valeurs  
-** Avoir une variable categoriel pour le traitement avec au moins 2 valeurs   
-** Avoir au moins une variable categoriel ou Numerical pour l'analyse, avec au moins 2 valeurs  
-* construire une fonction qui à partir de 3 variables (VAR,cible et traiment construis) le KWTupleTable et les KWFrequencyTable pour chaque table
+* * Avoir une variable categoriel pour la cible avec 2 valeurs  
+* * Avoir une variable categoriel pour le traitement avec au moins 2 valeurs   
+* * Avoir au moins une variable categoriel ou Numerical pour l'analyse, avec au moins 2 valeurs  
+* construire une fonction qui à partir de 3 variables (VAR,cible et traitement construis) le KWTupleTable (VAR et CIBLE"_"TRAITEMENT) et les KWFrequencyTable pour chaque traitements.
 *construire les objets de discretisation KWDiscretizerUMODL et KWGrouperUMODL en prenant en compte les KWFrequencyTable d'une variables. pour commencer on fera juste une simple discretisation 
 * * mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWDiscretizerMODL::Discretize
-**  mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWGrouperMODL::Group
+* *  mettre VAR et CIBLE dans KWFrequencyTable et appliquer KWGrouperMODL::Group
 * MODIFIER KWFrequencyTable  pour prendre en compte la varible TRaitement
 * MODIFIER KWDiscretizerMODL et 
 
